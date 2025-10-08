@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!-- Define que este documento es HTML5 -->
+<html lang="es">
+<!-- Indica que el idioma principal del contenido es español -->
+
+<head>
+  <meta charset="UTF-8">
+  <!-- Establece la codificación de caracteres para admitir tildes, ñ, etc. -->
+
+  <title>Mini-Calculadora</title>
+  <!-- Título que aparece en la pestaña del navegador -->
+
+  <style>
+    /* ------------------ ESTILOS CSS ------------------ */
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: rgb(111, 221, 206); /* Fondo azul muy claro */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh; /* Ocupa toda la altura de la ventana */
+      margin: 0;
+      /* Centra el contenido tanto vertical como horizontalmente */
+    }
+
+    .calculadora {
+      background-color: rgb(255, 255, 255); /* Fondo blanco para la caja */
+      padding: 30px;
+      border-radius: 12px; /* Bordes redondeados */
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Sombra externa */
+      width: 320px;
+      text-align: center;
+      border: 2px solid rgb(135, 206, 250); /* Borde azul cielo */
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: rgb(255, 99, 71); /* Color rojo tomate */
+    }
+
+    input[type="number"] {
+      width: 80%;
+      padding: 10px;
+      margin-bottom: 15px;
+      font-size: 16px;
+      border: 1px solid rgb(192, 192, 192); /* Borde gris claro */
+      border-radius: 6px;
+      background-color: rgb(255, 250, 240); /* Color "floral white" */
+    }
+
+    .botones button {
+      padding: 10px 15px;
+      margin: 5px;
+      font-size: 18px;
+      border: none;
+      border-radius: 6px;
+      background-color: rgb(60, 179, 113); /* Verde medio */
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease; /* Suaviza el efecto hover */
+    }
+
+    .botones button:hover {
+      background-color: rgb(46, 139, 87); /* Verde más oscuro al pasar el cursor */
+    }
+
+    #resultado {
+      margin-top: 15px;
+      font-size: 18px;
+      color: rgb(72, 61, 139); /* Azul violeta oscuro */
+    }
+
+    input[readonly] {
+      background-color: rgb(245, 245, 245); /* Fondo gris claro */
+      border: 1px solid rgb(211, 211, 211); /* Borde gris */
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Contenedor principal de la calculadora -->
+  <div class="calculadora">
+    <h2>Mini-Calculadora</h2>
+
+    <!-- Campo para el primer número -->
+    <input type="number" id="num1" placeholder="Número 1">
+
+    <!-- Campo para el segundo número -->
+    <input type="number" id="num2" placeholder="Número 2">
+    
+    <!-- Botones de operaciones -->
+    <div class="botones">
+      <button onclick="operar('+')">+</button>  <!-- Suma -->
+      <button onclick="operar('-')">−</button>  <!-- Resta -->
+      <button onclick="operar('*')">×</button>  <!-- Multiplicación -->
+      <button onclick="operar('/')">÷</button>  <!-- División -->
+    </div>
+
+    <!-- Campo de resultado (solo lectura) -->
+    <label for="resultado">Resultado:</label>
+    <input type="text" id="resultado" readonly placeholder="Aquí aparece el resultado">
+  </div>
+
+  <script>
+    // Función que se llama al presionar un botón de operación
+    function operar(operacion) {
+      // Obtener los valores de los dos números ingresados
+      const num1 = parseFloat(document.getElementById("num1").value);
+      const num2 = parseFloat(document.getElementById("num2").value);
+      const resultado = document.getElementById("resultado");
+
+      // Validar que ambos campos tengan números válidos
+      if (isNaN(num1) || isNaN(num2)) {
+        alert("Por favor, ingresa ambos números.");
+        resultado.value = "";
+        return;
+      }
+
+      // Variable donde se guardará el resultado de la operación
+      let res;
+
+      // Ejecutar la operación correspondiente usando switch
+      switch (operacion) {
+        case '+':
+          res = num1 + num2;  // Suma
+          break;
+        case '-':
+          res = num1 - num2;  // Resta
+          break;
+        case '*':
+          res = num1 * num2;  // Multiplicación
+          break;
+        case '/':
+          if (num2 === 0) {
+            alert("No se puede dividir entre cero."); // Validación extra
+            resultado.value = "";
+            return;
+          }
+          res = num1 / num2;  // División
+          break;
+      }
+
+      // Mostrar el resultado redondeado a 2 decimales
+      resultado.value = res.toFixed(2);
+    }
+  </script>
+
+</body>
+</html>

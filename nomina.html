@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!-- Declaración del tipo de documento: HTML5 -->
+<html lang="es">
+<!-- El idioma de la página se establece como español -->
+
+<head>
+  <meta charset="UTF-8">
+  <!-- Configura la codificación de caracteres como UTF-8 para aceptar tildes, eñes, etc. -->
+
+  <title>Registro de Nómina</title>
+  <!-- Título que aparece en la pestaña del navegador -->
+
+  <style>
+    /* ----------- ESTILOS CSS PARA DISEÑO VISUAL ----------- */
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg,
+        rgb(255, 99, 132),
+        rgb(54, 162, 235),
+        rgb(255, 206, 86),
+        rgb(75, 192, 192),
+        rgb(153, 102, 255),
+        rgb(255, 159, 64));
+      /* Fondo con degradado multicolor en diagonal */
+
+      background-size: 600% 600%;
+      /* Tamaño extendido del fondo para lograr una animación más fluida */
+
+      animation: fondoRGB 15s ease infinite;
+      /* Aplica una animación infinita de 15s para que el fondo cambie dinámicamente */
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      /* Centra vertical y horizontalmente el contenido en la pantalla completa */
+
+      margin: 0;
+    }
+
+    @keyframes fondoRGB {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+      /* Define el movimiento del fondo en la animación */
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      width: 400px;
+      /* Caja blanca con sombra y esquinas redondeadas para contener el formulario */
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+      /* Título centrado con espacio inferior */
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+      /* Agrupa cada etiqueta y campo de texto con margen inferior */
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #555;
+      /* Estilo de las etiquetas de los campos */
+    }
+
+    input[type="text"] {
+      width: calc(100% - 20px);
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+      /* Campos de entrada con estilo moderno */
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      /* Contenedor para los botones con separación */
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      color: white;
+      /* Estilo general para los botones */
+    }
+
+    #calcular {
+      background-color: rgb(54, 162, 235);
+    }
+
+    #calcular:hover {
+      background-color: rgb(36, 123, 185);
+      /* Efecto hover (al pasar el mouse) */
+    }
+
+    #limpiar {
+      background-color: rgb(255, 99, 132);
+    }
+
+    #limpiar:hover {
+      background-color: rgb(200, 60, 100);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Contenedor principal del formulario -->
+    <h2>Registro de Nómina</h2>
+
+    <!-- Campos de entrada de datos -->
+    <div class="form-group">
+      <label for="idEmpleado">ID Empleado:</label>
+      <input type="text" id="idEmpleado">
+    </div>
+
+    <div class="form-group">
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre">
+    </div>
+
+    <div class="form-group">
+      <label for="horasTrabajadas">Horas trabajadas (semana):</label>
+      <input type="text" id="horasTrabajadas">
+    </div>
+
+    <div class="form-group">
+      <label for="costoPorHora">Costo por hora:</label>
+      <input type="text" id="costoPorHora">
+    </div>
+
+    <!-- Campos de salida calculados automáticamente -->
+    <div class="form-group">
+      <label for="horasNormales">Horas Normales:</label>
+      <input type="text" id="horasNormales" readonly>
+    </div>
+
+    <div class="form-group">
+      <label for="horasExtras">Horas Extras:</label>
+      <input type="text" id="horasExtras" readonly>
+    </div>
+
+    <div class="form-group">
+      <label for="subtotal">Subtotal:</label>
+      <input type="text" id="subtotal" readonly>
+    </div>
+
+    <div class="form-group">
+      <label for="ispt">ISPT (10%):</label>
+      <input type="text" id="ispt" readonly>
+    </div>
+
+    <div class="form-group">
+      <label for="montoAPagar">Monto a Pagar:</label>
+      <input type="text" id="montoAPagar" readonly>
+    </div>
+
+    <!-- Botones para acciones -->
+    <div class="button-group">
+      <button id="calcular">Calcular</button>
+      <button id="limpiar">Limpiar</button>
+    </div>
+  </div>
+
+  <!-- --------------- SCRIPT PARA FUNCIONALIDAD ------------------- -->
+  <script>
+    // Referencias a los elementos del formulario
+    const horasTrabajadas = document.getElementById("horasTrabajadas");
+    const costoPorHora = document.getElementById("costoPorHora");
+    const horasNormales = document.getElementById("horasNormales");
+    const horasExtras = document.getElementById("horasExtras");
+    const subtotal = document.getElementById("subtotal");
+    const ispt = document.getElementById("ispt");
+    const montoAPagar = document.getElementById("montoAPagar");
+    const botonCalcular = document.getElementById("calcular");
+    const botonLimpiar = document.getElementById("limpiar");
+
+    // Función para calcular la nómina
+    const calcularNomina = () => {
+      const horas = parseFloat(horasTrabajadas.value);
+      const costo = parseFloat(costoPorHora.value);
+      const LIMITE_HORAS_NORMALES = 40;
+
+      // Validar que los valores sean válidos
+      if (isNaN(horas) || isNaN(costo) || horas < 0 || costo < 0) {
+        alert("Por favor, introduce valores numéricos positivos válidos.");
+        return;
+      }
+
+      // Cálculo de horas normales y extras
+      let hNormales = Math.min(horas, LIMITE_HORAS_NORMALES);
+      let hExtras = Math.max(0, horas - LIMITE_HORAS_NORMALES);
+
+      // Cálculo de pagos
+      const costoNormal = hNormales * costo;
+      const costoExtra = hExtras * (costo * 2); // Pago doble por hora extra
+      const totalSubtotal = costoNormal + costoExtra;
+      const totalIspt = totalSubtotal * 0.10;   // 10% de impuestos
+      const totalAPagar = totalSubtotal - totalIspt;
+
+      // Mostrar resultados en los campos correspondientes
+      horasNormales.value = hNormales.toFixed(2);
+      horasExtras.value = hExtras.toFixed(2);
+      subtotal.value = totalSubtotal.toFixed(2);
+      ispt.value = totalIspt.toFixed(2);
+      montoAPagar.value = totalAPagar.toFixed(2);
+    };
+
+    // Función para limpiar todos los campos del formulario
+    const limpiarCampos = () => {
+      document.getElementById("idEmpleado").value = "";
+      document.getElementById("nombre").value = "";
+      horasTrabajadas.value = "";
+      costoPorHora.value = "";
+      horasNormales.value = "";
+      horasExtras.value = "";
+      subtotal.value = "";
+      ispt.value = "";
+      montoAPagar.value = "";
+    };
+
+    // Eventos de los botones
+    botonCalcular.addEventListener("click", calcularNomina);
+    botonLimpiar.addEventListener("click", limpiarCampos);
+  </script>
+</body>
+</html>
